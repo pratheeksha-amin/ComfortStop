@@ -1,10 +1,10 @@
-# 🚽 Smart Restroom Finder
+#  Smart Restroom Finder
 
 A traveler-friendly full-stack MERN web app to find nearby restrooms with offline PWA support, smart filters, cleanliness ratings, and an Emergency Hygiene Kit Locator.
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 SmartRestroomFinder/
@@ -72,7 +72,7 @@ SmartRestroomFinder/
 
 ---
 
-## 🚀 Step-by-Step Setup & Testing Guide
+##  Step-by-Step Setup & Testing Guide
 
 ---
 
@@ -144,10 +144,9 @@ npm run dev
 npm start
 ```
 
-✅ You should see:
+ You should see:
 ```
-🚀 Server running on http://localhost:5000
-✅ MongoDB Connected: localhost (or your Atlas cluster)
+Server running on http://localhost:5000 MongoDB Connected: localhost (or your Atlas cluster)
 ```
 
 #### 3c. Test the Health Endpoint

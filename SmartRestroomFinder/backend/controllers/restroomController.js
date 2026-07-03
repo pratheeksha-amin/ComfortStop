@@ -13,7 +13,7 @@ const getRestrooms = async (req, res) => {
       location: {
         $near: {
           $geometry: { type: 'Point', coordinates: [parseFloat(lng), parseFloat(lat)] },
-          $maxDistance: parseInt(radius),
+          $maxDistance: parseInt(radius), // radius in meters (1000 = 1km, 5000 = 5km)
         },
       },
     };
@@ -52,7 +52,7 @@ const addRestroom = async (req, res) => {
       accessibility,
       filters,
       notes,
-      addedBy: req.user ? req.user._id : undefined,
+      addedBy: req.user ? req.user._id : undefined, // track who added
     });
 
     res.status(201).json({ success: true, data: restroom });
@@ -88,4 +88,25 @@ const markHygieneNeeded = async (req, res) => {
   }
 };
 
-module.exports = { getRestrooms, addRestroom, getRestroomById, markHygieneNeeded };
+// PATCH /api/restrooms/:id (edit restroom info)
+const updateRestroom = async (req, res) => {
+  try {
+    const restroom = await Restroom.findById(req.params.id);
+    if (!restroom) return res.status(404).json({ message: 'Restroom not found' });
+
+    // Only the user who added can edit
+    if (!req.user || restroom.addedBy.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: 'You are not authorized to edit this restroom' });
+    }
+
+    Object.assign(restroom, req.body); // merge updates
+    await restroom.save();
+
+    res.json({ success: true, data: restroom });
+  } catch (error) {
+    console.error('updateRestroom error:', error);
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
+module.exports = { getRestrooms, addRestroom, getRestroomById, markHygieneNeeded, updateRestroom };
